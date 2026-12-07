@@ -1,0 +1,209 @@
+@import "tailwindcss";
+
+/*
+  Visual world: the Congress flag. White ground, saffron and green as full-width bands,
+  photographs of the work carrying the page. Light only, for reading outdoors on phones.
+*/
+
+:root {
+  /* Congress flag: saffron, white, green. White is the page; saffron and green are bands. */
+  --bg: #ffffff;
+  --bg-2: #f3f6f1;
+  --surface: #ffffff;
+  --ink: #111a14;
+  --ink-2: #39443d;
+  --ink-3: #5b665f;
+  --line: #dde3db;
+  --accent: #0f7a33;
+  --accent-strong: #0a5a25;
+  --accent-ink: #ffffff;
+  --accent-wash: #e4f2e7;
+  --saffron: #f7931e;
+  --saffron-strong: #9a4a00;
+  --saffron-wash: #fff1df;
+  --flag-green: #138808;
+  --danger: #a3311f;
+  --shadow: 17 26 20;
+  color-scheme: light;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-bg-2: var(--bg-2);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-strong: var(--accent-strong);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-wash: var(--accent-wash);
+  --color-saffron: var(--saffron);
+  --color-saffron-strong: var(--saffron-strong);
+  --color-saffron-wash: var(--saffron-wash);
+  --color-flag-green: var(--flag-green);
+  --color-danger: var(--danger);
+  --font-display: var(--font-anek), "Noto Sans Tamil", system-ui, sans-serif;
+  --font-body: var(--font-hind), "Noto Sans Tamil", system-ui, sans-serif;
+  --radius-ui: 10px;
+}
+
+/* ---------- Language switching: both languages render on the server; CSS shows one. ---------- */
+html[data-lang="ta"] .l-en,
+html[data-lang="en"] .l-ta {
+  display: none !important;
+}
+
+html {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+  scroll-padding-top: 7.5rem;
+}
+
+body {
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Tamil glyphs carry tall vowel signs: give them room. */
+html[data-lang="ta"] body {
+  line-height: 1.75;
+}
+html[data-lang="ta"] .display {
+  line-height: 1.22;
+  letter-spacing: 0;
+}
+
+.display {
+  font-family: var(--font-display);
+  font-stretch: 108%;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+  /* text-wrap-style, not the text-wrap shorthand: the shorthand resets wrapping and beats whitespace-nowrap. */
+  text-wrap-style: balance;
+}
+
+.measure {
+  max-width: 64ch;
+  text-wrap-style: pretty;
+}
+
+.tnum {
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+/* ---------- Browser surfaces ---------- */
+::selection {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+input,
+textarea,
+select {
+  caret-color: var(--accent);
+}
+
+a {
+  text-underline-offset: 0.22em;
+  text-decoration-thickness: 1px;
+}
+
+* {
+  scrollbar-color: var(--line) transparent;
+}
+
+/* Tricolour rule, read left to right like the flag read top to bottom. */
+.tricolour {
+  height: 5px;
+  background: linear-gradient(
+    to right,
+    var(--saffron) 0 33.33%,
+    #ffffff 33.33% 66.66%,
+    var(--flag-green) 66.66% 100%
+  );
+}
+
+/* The flag's three bands, stacked. Used behind the hero portrait. */
+.flag-bands {
+  background: linear-gradient(
+    to bottom,
+    var(--saffron) 0 33.33%,
+    #ffffff 33.33% 66.66%,
+    var(--flag-green) 66.66% 100%
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Footer: deep Congress green. */
+.site-footer {
+  background: #0b2414;
+  color: #eef4ef;
+}
+
+/* Hero arrival: content rises from an already-visible state, portrait follows. */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-in,
+  .hero-in-late {
+    animation: rise 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  .hero-in-late {
+    animation-delay: 0.12s;
+  }
+}
+@keyframes rise {
+  from {
+    opacity: 0.35;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Long Tamil compound words (விளவங்கோட்டுக்காக) need a smaller heading size on phones. */
+@media (max-width: 639px) {
+  html[data-lang="ta"] h2.display {
+    font-size: 1.65rem;
+  }
+}
+h2.display {
+  overflow-wrap: break-word;
+}
+
+@media (min-width: 1280px) {
+  html {
+    scroll-padding-top: 5rem;
+  }
+}
+
+/* Phones: keep the last lines of the page clear of the bottom action bar. */
+@media (max-width: 639px) {
+  body {
+    padding-bottom: calc(4.5rem + env(safe-area-inset-bottom));
+  }
+}

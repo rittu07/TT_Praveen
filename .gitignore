@@ -1,0 +1,13 @@
+node_modules
+.next
+next-env.d.ts
+*.tsbuildinfo
+
+# Secrets: real mail settings live here, never in git
+.env
+.env*.local
+
+# Private source material: WhatsApp group export and original photos (the site uses the cropped copies in public/photos)
+chat.md
+chat.txt
+WhatsApp Image *.jpeg
