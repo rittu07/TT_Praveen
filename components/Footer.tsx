@@ -46,12 +46,9 @@ export function Footer() {
         </p>
       </div>
 
-      {/* Developer credit */}
+      {/* Developer credit, centred under the footer content */}
       <div className="border-t border-white/15">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-4 py-5 text-sm sm:px-6 lg:px-8">
-          <p className="opacity-70">
-            © {new Date().getFullYear()} <B t={profile.name} />
-          </p>
+        <div className="mx-auto flex max-w-7xl flex-col items-center gap-3 px-4 py-6 text-center text-sm sm:px-6 lg:px-8">
           <a
             href="https://www.grwsureinfotech.in/"
             target="_blank"
@@ -61,7 +58,7 @@ export function Footer() {
             <span className="grid size-10 shrink-0 place-items-center overflow-hidden rounded-full bg-white">
               <Image src="/grwsure-logo.png" alt="" width={40} height={40} className="size-10" />
             </span>
-            <span className="leading-tight">
+            <span className="text-left leading-tight">
               <span className="block text-xs opacity-70">
                 <L en="Developed by" ta="வடிவமைத்து உருவாக்கியது" />
               </span>
@@ -69,6 +66,9 @@ export function Footer() {
               <span className="sr-only"> (opens in a new tab)</span>
             </span>
           </a>
+          <p className="opacity-60">
+            © {new Date().getFullYear()} <B t={profile.name} />
+          </p>
         </div>
       </div>
     </footer>
