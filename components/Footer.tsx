@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { profile } from "@/content/site";
 import { B, L } from "./L";
 
@@ -43,6 +44,32 @@ export function Footer() {
             ta="இத்தளத்தின் தகவல்கள் டாக்டர் பிரவீன் அவர்களின் பொதுப் பதிவுகள் மற்றும் வெளியான செய்திகளிலிருந்து தொகுக்கப்பட்டவை."
           />
         </p>
+      </div>
+
+      {/* Developer credit */}
+      <div className="border-t border-white/15">
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-4 py-5 text-sm sm:px-6 lg:px-8">
+          <p className="opacity-70">
+            © {new Date().getFullYear()} <B t={profile.name} />
+          </p>
+          <a
+            href="https://www.grwsureinfotech.in/"
+            target="_blank"
+            rel="noopener"
+            className="group inline-flex min-h-11 items-center gap-3 no-underline"
+          >
+            <span className="grid size-10 shrink-0 place-items-center overflow-hidden rounded-full bg-white">
+              <Image src="/grwsure-logo.png" alt="" width={40} height={40} className="size-10" />
+            </span>
+            <span className="leading-tight">
+              <span className="block text-xs opacity-70">
+                <L en="Developed by" ta="வடிவமைத்து உருவாக்கியது" />
+              </span>
+              <span className="font-semibold group-hover:underline">Grwsure Infotech</span>
+              <span className="sr-only"> (opens in a new tab)</span>
+            </span>
+          </a>
+        </div>
       </div>
     </footer>
   );
