@@ -18,6 +18,23 @@ export function Footer() {
             <br />
             <B t={profile.party} />
           </p>
+          <a
+            href="https://www.grwsureinfotech.in/"
+            target="_blank"
+            rel="noopener"
+            className="group mt-8 inline-flex min-h-11 items-center gap-4 rounded-full bg-white/[0.06] py-2 pl-2 pr-5 no-underline ring-1 ring-white/15 transition-colors hover:bg-white/10"
+          >
+            <span className="grid size-14 shrink-0 place-items-center overflow-hidden rounded-full bg-white">
+              <Image src="/grwsure-logo.png" alt="" width={56} height={56} className="size-14" />
+            </span>
+            <span className="leading-tight">
+              <span className="block text-sm opacity-75">
+                <L en="Developed by" ta="வடிவமைத்து உருவாக்கியது" />
+              </span>
+              <span className="display text-xl font-semibold group-hover:underline">Grwsure Infotech</span>
+              <span className="sr-only"> (opens in a new tab)</span>
+            </span>
+          </a>
         </div>
         <nav aria-label="Footer">
           <ul className="grid gap-2 opacity-90">
@@ -46,30 +63,10 @@ export function Footer() {
         </p>
       </div>
 
-      {/* Developer credit, centred under the footer content */}
       <div className="border-t border-white/15">
-        <div className="mx-auto flex max-w-7xl flex-col items-center gap-3 px-4 py-6 text-center text-sm sm:px-6 lg:px-8">
-          <a
-            href="https://www.grwsureinfotech.in/"
-            target="_blank"
-            rel="noopener"
-            className="group inline-flex min-h-11 items-center gap-3 no-underline"
-          >
-            <span className="grid size-10 shrink-0 place-items-center overflow-hidden rounded-full bg-white">
-              <Image src="/grwsure-logo.png" alt="" width={40} height={40} className="size-10" />
-            </span>
-            <span className="text-left leading-tight">
-              <span className="block text-xs opacity-70">
-                <L en="Developed by" ta="வடிவமைத்து உருவாக்கியது" />
-              </span>
-              <span className="font-semibold group-hover:underline">Grwsure Infotech</span>
-              <span className="sr-only"> (opens in a new tab)</span>
-            </span>
-          </a>
-          <p className="opacity-60">
-            © {new Date().getFullYear()} <B t={profile.name} />
-          </p>
-        </div>
+        <p className="mx-auto max-w-7xl px-4 py-5 text-center text-sm opacity-60 sm:px-6 lg:px-8">
+          © {new Date().getFullYear()} <B t={profile.name} />
+        </p>
       </div>
     </footer>
   );
